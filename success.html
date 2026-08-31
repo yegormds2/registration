@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход выполнен</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #FAFAF8;
+      --ink: #16181A;
+      --ink-soft: #5B615F;
+      --line: #E3E3DE;
+      --accent: #2C5F5D;
+      --accent-soft: #E4EEED;
+      --white: #FFFFFF;
+      --font-display: 'Fraunces', serif;
+      --font-body: 'Manrope', sans-serif;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* ---------- Брендовая панель ---------- */
+
+    .brand {
+      background: var(--ink);
+      color: #F2F1EC;
+      display: flex;
+      align-items: center;
+      padding: 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand::after {
+      content: "";
+      position: absolute;
+      right: -120px;
+      bottom: -120px;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(44,95,93,0.55) 0%,
+        rgba(44,95,93,0) 70%
+      );
+    }
+
+    .brand__inner {
+      max-width: 420px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand__mark {
+      color: #8FBDBA;
+      margin-bottom: 40px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .brand__title {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(28px, 3.2vw, 40px);
+      line-height: 1.15;
+      margin: 0 0 20px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand__text {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #C7C6BE;
+      margin: 0 0 40px;
+      max-width: 34ch;
+    }
+
+    .brand__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid rgba(255,255,255,0.14);
+    }
+
+    .brand__list li {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+      font-size: 14.5px;
+      color: #E7E6DF;
+    }
+
+    .brand__num {
+      font-family: var(--font-display);
+      font-size: 13px;
+      color: #7FA9A6;
+      flex-shrink: 0;
+    }
+
+    /* ---------- Панель успешного входа ---------- */
+
+    .form-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 32px;
+    }
+
+    .success-card {
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      animation: panel-in .28s ease both;
+    }
+
+    @keyframes panel-in {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .success-icon svg {
+      width: 30px;
+      height: 30px;
+      stroke-width: 2;
+    }
+
+    .success-card h2 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 30px;
+      line-height: 1.2;
+      margin: 0 0 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .success-card p {
+      margin: 0 auto;
+      max-width: 34ch;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+
+    .success-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 30px;
+    }
+
+    .success-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 20px;
+      min-width: 180px;
+      background: var(--ink);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .15s ease, transform .1s ease;
+    }
+
+    .success-btn:hover {
+      background: var(--accent);
+    }
+
+    .success-btn:active {
+      transform: scale(0.99);
+    }
+
+    .success-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .success-btn--secondary {
+      min-width: 110px;
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--line);
+    }
+
+    .success-btn--secondary:hover {
+      background: var(--white);
+      color: var(--ink);
+      border-color: #C9CBC7;
+    }
+
+    .success-note {
+      margin-top: 18px !important;
+      font-size: 12.5px !important;
+      color: #8A8E8C !important;
+    }
+
+    /* ---------- Адаптив ---------- */
+
+    @media (max-width: 900px) {
+      .page {
+        grid-template-columns: 1fr;
+      }
+
+      .brand {
+        padding: 40px 28px;
+        min-height: 260px;
+      }
+
+      .brand__text,
+      .brand__list {
+        display: none;
+      }
+
+      .brand__title {
+        font-size: 26px;
+      }
+
+      .form-wrap {
+        padding: 56px 24px 72px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .brand {
+        padding: 32px 20px;
+        min-height: 200px;
+      }
+
+      .form-wrap {
+        padding: 44px 18px 56px;
+      }
+
+      .success-card h2 {
+        font-size: 26px;
+      }
+
+      .success-actions {
+        flex-direction: column;
+      }
+
+      .success-btn,
+      .success-btn--secondary {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+
+    <!-- Левая брендовая панель -->
+    <section class="brand">
+      <div class="brand__inner">
+        <div class="brand__mark">Your Brand</div>
+
+        <h1 class="brand__title">
+          Добро пожаловать обратно.
+        </h1>
+
+        <p class="brand__text">
+          Ваша учётная запись успешно авторизована. Теперь вы можете
+          продолжить работу с сервисом.
+        </p>
+
+        <ul class="brand__list">
+          <li>
+            <span class="brand__num">01</span>
+            Безопасная авторизация
+          </li>
+          <li>
+            <span class="brand__num">02</span>
+            Защищённый доступ к аккаунту
+          </li>
+          <li>
+            <span class="brand__num">03</span>
+            Сессия активна
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Правая панель успешного входа -->
+    <section class="form-wrap">
+      <div class="success-card">
+
+        <div class="success-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"
+               xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M5 12.5L9.2 16.5L19 7.5"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+
+        <h2>Вход выполнен</h2>
+
+        <p>
+          Вы успешно вошли в свою учётную запись.
+          Добро пожаловать!
+        </p>
+
+        <div class="success-actions">
+          <a href="#" class="success-btn">
+            Перейти в аккаунт
+          </a>
+
+          <a href="index.html" class="success-btn success-btn--secondary">
+            Выйти
+          </a>
+        </div>
+
+        <p class="success-note">
+          Вы будете перенаправлены автоматически
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

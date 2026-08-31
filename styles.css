@@ -1,0 +1,558 @@
+/* ============================================
+   Токены
+============================================ */
+:root {
+  --bg: #FAFAF8;
+  --ink: #16181A;
+  --ink-soft: #5B615F;
+  --line: #E3E3DE;
+  --accent: #2C5F5D;
+  --accent-soft: #E4EEED;
+  --error: #B3402A;
+  --white: #FFFFFF;
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Manrope', sans-serif;
+
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color .15s ease;
+}
+a:hover { border-bottom-color: currentColor; }
+
+button {
+  font-family: inherit;
+}
+
+/* ============================================
+   Layout
+============================================ */
+.page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* ---------- Брендовая панель ---------- */
+.brand {
+  background: var(--ink);
+  color: #F2F1EC;
+  display: flex;
+  align-items: center;
+  padding: 64px;
+  position: relative;
+  overflow: hidden;
+}
+
+.brand::after {
+  content: "";
+  position: absolute;
+  right: -120px;
+  bottom: -120px;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(44,95,93,0.55) 0%, rgba(44,95,93,0) 70%);
+}
+
+.brand__inner {
+  max-width: 420px;
+  position: relative;
+  z-index: 1;
+}
+
+.brand__mark {
+  color: #8FBDBA;
+  margin-bottom: 40px;
+}
+
+.brand__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.15;
+  margin: 0 0 20px;
+  letter-spacing: -0.01em;
+}
+
+.brand__text {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #C7C6BE;
+  margin: 0 0 40px;
+  max-width: 34ch;
+}
+
+.brand__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(255,255,255,0.14);
+}
+
+.brand__list li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.14);
+  font-size: 14.5px;
+  color: #E7E6DF;
+}
+
+.brand__num {
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: #7FA9A6;
+  flex-shrink: 0;
+}
+
+/* ---------- Панель формы ---------- */
+.form-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+}
+
+.form-card {
+  width: 100%;
+  max-width: 400px;
+}
+
+.form-head {
+  margin-bottom: 32px;
+}
+
+.form-head h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 28px;
+  margin: 0 0 8px;
+  letter-spacing: -0.01em;
+}
+
+.form-head p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+
+/* ---------- Переключение регистрация / вход ---------- */
+.form-panel {
+  animation: panel-in .28s ease both;
+}
+
+.form-panel[hidden] {
+  display: none;
+}
+
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.checkbox--remember {
+  margin-top: 0;
+}
+
+.forgot-link {
+  font-size: 13px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+/* ============================================
+   Поля формы
+============================================ */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.field input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--white);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.field input::placeholder {
+  color: #A6A9A6;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.field.has-error input {
+  border-color: var(--error);
+}
+.field.has-error input:focus {
+  box-shadow: 0 0 0 3px rgba(179,64,42,0.12);
+}
+
+.field__error {
+  font-size: 12.5px;
+  color: var(--error);
+  min-height: 15px;
+  display: block;
+}
+
+.field__control {
+  position: relative;
+}
+
+.field__control input {
+  padding-right: 42px;
+}
+
+.toggle-visibility {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+}
+
+.toggle-visibility:hover { color: var(--ink); }
+.toggle-visibility:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Индикатор сложности пароля */
+.strength {
+  display: flex;
+  gap: 5px;
+  height: 4px;
+  margin-top: 2px;
+}
+.strength span {
+  flex: 1;
+  border-radius: 2px;
+  background: var(--line);
+  transition: background .2s ease;
+}
+.strength.s1 span:nth-child(1) { background: var(--error); }
+.strength.s2 span:nth-child(-n+2) { background: #C98A2C; }
+.strength.s3 span:nth-child(-n+3) { background: #7A9C3C; }
+.strength.s4 span:nth-child(-n+4) { background: var(--accent); }
+
+/* ---------- Чекбокс ---------- */
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+
+.checkbox input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.checkbox__box {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border: 1.5px solid var(--line);
+  border-radius: 5px;
+  background: var(--white);
+  position: relative;
+  transition: background .15s ease, border-color .15s ease;
+}
+
+.checkbox__box::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 5px;
+  height: 9px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  opacity: 0;
+  transition: opacity .1s ease;
+}
+
+.checkbox input:checked + .checkbox__box {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.checkbox input:checked + .checkbox__box::after {
+  opacity: 1;
+}
+
+.checkbox input:focus-visible + .checkbox__box {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.checkbox__text a { color: var(--ink); border-bottom: 1px solid var(--line); }
+
+/* ---------- Кнопка отправки ---------- */
+.submit-btn {
+  margin-top: 6px;
+  padding: 13px 20px;
+  background: var(--ink);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s ease, transform .1s ease;
+}
+
+.submit-btn:hover { background: var(--accent); }
+.submit-btn:active { transform: scale(0.99); }
+
+.submit-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.submit-btn.is-loading .submit-btn__text {
+  opacity: 0.7;
+}
+
+.form-note {
+  text-align: center;
+  font-size: 13.5px;
+  min-height: 18px;
+  margin: 2px 0 0;
+  color: var(--accent);
+}
+
+.form-note.is-error { color: var(--error); }
+
+/* ============================================
+   Адаптив
+============================================ */
+@media (max-width: 900px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+
+  .brand {
+    padding: 40px 28px;
+    min-height: 260px;
+  }
+
+  .brand__text { display: none; }
+  .brand__list { display: none; }
+  .brand__title { font-size: 26px; }
+
+  .form-wrap {
+    padding: 36px 24px 56px;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand { padding: 32px 20px; min-height: 200px; }
+  .form-wrap { padding: 28px 18px 48px; }
+  .form-head h2 { font-size: 24px; }
+}
+
+/* Уважение к reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* ============================================
+   Модальное окно (Popup Modal)
+============================================ */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(22, 24, 26, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: modal-fade-in 0.25s ease-out forwards;
+}
+
+.modal-overlay[hidden] {
+  display: none !important;
+}
+
+@keyframes modal-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  background: var(--white);
+  border-radius: 16px;
+  padding: 32px 28px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+  animation: modal-scale-up 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modal-scale-up {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--ink-soft);
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.modal-close:hover {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.modal-icon-wrap {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-icon-wrap.is-success {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.modal-icon-wrap.is-error {
+  background: rgba(179, 64, 42, 0.12);
+  color: var(--error);
+}
+
+.modal-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+
+.modal-message {
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  margin: 0 0 24px;
+}
+
+.modal-btn {
+  width: 100%;
+  padding: 12px 20px;
+  background: var(--ink);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.modal-btn:hover {
+  background: var(--accent);
+}
+
+.modal-btn:active {
+  transform: scale(0.99);
+}
+
+.modal-card.modal--error .modal-btn {
+  background: var(--error);
+}
+
+.modal-card.modal--error .modal-btn:hover {
+  background: #94321f;
+}
